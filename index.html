@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Aposentadoria INSS — todas as regras de transição, grátis e sem cadastro</title>
+    <meta name="description" content="Descubra quando você se aposenta e quanto vai receber. Simula todas as regras de transição da Reforma da Previdência (EC 103/2019). Grátis, código aberto e 100% no seu navegador: seus dados não saem do computador." />
+    <meta property="og:title" content="Calculadora de Aposentadoria INSS (código aberto)" />
+    <meta property="og:description" content="Todas as regras de transição da Reforma da Previdência. Grátis, sem cadastro, seus dados não saem do navegador." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <p class="kicker">Simulador de aposentadoria do INSS · código aberto</p>
+        <h1>Quando você se aposenta, e com quanto?</h1>
+        <p class="lead">Testa <strong>todas as regras de transição</strong> da Reforma da Previdência ao mesmo tempo e mostra a que chega primeiro e a que paga mais.</p>
+        <p class="privacy">🔒 Tudo é calculado no seu navegador. Nenhum dado é enviado a lugar nenhum.</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <form id="form" class="card" autocomplete="off">
+        <h2>1. Seus dados</h2>
+        <div class="row">
+          <label>Data de nascimento
+            <input type="date" name="nascimento" required />
+          </label>
+          <fieldset class="sexo">
+            <legend>Sexo (regra previdenciária)</legend>
+            <label><input type="radio" name="sexo" value="F" required /> Mulher</label>
+            <label><input type="radio" name="sexo" value="M" /> Homem</label>
+          </fieldset>
+        </div>
+
+        <h2>2. Períodos de contribuição</h2>
+        <p class="hint">Cada emprego ou período em que você contribuiu (carteira assinada, autônomo, MEI…). Deixe o fim vazio se ainda está contribuindo nele. Períodos ao mesmo tempo contam uma vez só.</p>
+        <div id="periodos"></div>
+        <button type="button" id="addPeriodo" class="ghost">+ Adicionar período</button>
+
+        <details class="salarios">
+          <summary>3. Salários de contribuição (opcional, deixa o valor mais preciso)</summary>
+          <p class="hint">Cole uma linha por mês, no formato <code>MM/AAAA valor</code>, como no extrato CNIS. Ex.: <code>03/2015 2.450,00</code>. Meses sem valor são estimados pelo salário mínimo da época.</p>
+          <textarea name="salarios" rows="6" placeholder="01/2015 2.300,00&#10;02/2015 2.300,00"></textarea>
+        </details>
+
+        <div class="projecao">
+          <label class="switch"><input type="checkbox" name="continuar" /> Vou continuar contribuindo até me aposentar</label>
+          <label class="valor">Valor mensal (R$)
+            <input type="text" name="valorMensal" inputmode="decimal" placeholder="3.000,00" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Calcular minha aposentadoria</button>
+          <button type="button" id="exemplo" class="ghost">Ver um exemplo</button>
+        </div>
+        <p id="erro" class="erro" role="alert"></p>
+      </form>
+
+      <section id="resultado" aria-live="polite"></section>
+
+      <section class="card sobre">
+        <h2>Como funciona</h2>
+        <ul>
+          <li>Simula as regras da <strong>EC 103/2019</strong>: pontos (art. 15), idade mínima progressiva (art. 16), pedágio de 50% (art. 17), transição por idade (art. 18), pedágio de 100% (art. 20), regra permanente (art. 19) e o direito adquirido antes de 13/11/2019.</li>
+          <li>Salários corrigidos pelo <strong>INPC</strong> (Banco Central), teto e salário mínimo de cada época e <strong>tábua de mortalidade do IBGE</strong> no fator previdenciário.</li>
+          <li>Ainda não considera: atividade especial (insalubridade), tempo rural, professor, deficiência, descarte de contribuições e períodos com indicadores de pendência no CNIS.</li>
+        </ul>
+        <p class="aviso">⚠️ É um <strong>simulador</strong>, não um parecer. Antes de pedir a aposentadoria, confira no Meu INSS ou com um especialista em previdência.</p>
+        <p class="rodape">Código aberto (MIT) · <a href="https://github.com/robindns/calculadora-aposentadoria">github.com/robindns/calculadora-aposentadoria</a> · <span id="dados"></span></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
